@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlateIQ — Interactive Play Store App Preview</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+    <!-- Top Intro -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[var(--border)]">
+      <div>
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs font-semibold text-[var(--accent)] mb-2">
+          <span>Interactive Prototype</span>
+          <span>·</span>
+          <span>com.plateiq.nutrition</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">PlateIQ: AI Macro &amp; Nutrition Coach</h1>
+        <p class="text-sm text-[var(--muted-foreground)] mt-1">Click through the live onboarding funnel, paywall, winback offer, daily dashboard, and smart meal parser.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="switchScreen('onboarding')" id="nav-onboarding" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)]">1. Quiz</button>
+        <button onclick="switchScreen('paywall')" id="nav-paywall" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)]">2. Paywall</button>
+        <button onclick="switchScreen('today')" id="nav-today" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)]">3. Today</button>
+        <button onclick="switchScreen('progress')" id="nav-progress" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)]">4. Trends</button>
+      </div>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Phone Frame Preview -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="w-full max-w-[380px] rounded-[34px] border-4 border-[var(--border)] bg-[#F6F8F5] text-[#111C17] shadow-xl overflow-hidden">
+          <!-- Status bar -->
+          <div class="flex items-center justify-between px-6 pt-3 pb-2 text-xs font-semibold text-[#4B5E55]">
+            <span>9:41</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#047857] text-[10px] font-bold" id="pro-pill">FREE PLAN</span>
+            <span>5G · 94%</span>
+          </div>
+
+          <!-- Dynamic Screen Content -->
+          <div id="phone-body" class="px-5 pb-6 pt-2 min-h-[600px] flex flex-col justify-between"></div>
+        </div>
+      </div>
+
+      <!-- Strategy & Revenue Breakdown Panel -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5">
+          <h2 class="text-base font-bold">Why PlateIQ maximizes Google Play subscription probability</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">Grounded in RevenueCat 2026 ($16B across 115K+ apps), Adapty 2026, and Sensor Tower data.</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-xl font-extrabold text-[var(--success)] tabular-nums">2.9%</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Category D-to-Paid (vs 0.9% Play avg)</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-xl font-extrabold tabular-nums">$1.21</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Health &amp; Fitness Install LTV</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-xl font-extrabold tabular-nums">5×</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Hard Paywall vs Freemium Conv.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-xl font-extrabold tabular-nums">61–67%</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Revenue Share from Annual Plans</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Revenue Simulator -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="text-base font-bold">Subscription Revenue Simulator (US Benchmarks)</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">Illustrative model · not guaranteed</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+            <label class="space-y-1.5">
+              <div class="flex justify-between">
+                <span class="text-[var(--muted-foreground)]">Monthly Installs</span>
+                <span id="sim-installs-lbl" class="font-bold tabular-nums">10,000</span>
+              </div>
+              <input id="sim-installs" type="range" min="1000" max="50000" step="1000" value="10000" oninput="updateSim()" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="space-y-1.5">
+              <div class="flex justify-between">
+                <span class="text-[var(--muted-foreground)]">Download → Paid</span>
+                <span id="sim-conv-lbl" class="font-bold tabular-nums">4.0%</span>
+              </div>
+              <input id="sim-conv" type="range" min="1.0" max="11.0" step="0.5" value="4.0" oninput="updateSim()" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="space-y-1.5">
+              <div class="flex justify-between">
+                <span class="text-[var(--muted-foreground)]">Blended Net Price/yr</span>
+                <span id="sim-price-lbl" class="font-bold tabular-nums">$34</span>
+              </div>
+              <input id="sim-price" type="range" min="15" max="60" step="1" value="34" oninput="updateSim()" class="w-full accent-[var(--primary)]" />
+            </label>
+          </div>
+          <div class="grid grid-cols-3 gap-3 mt-4 pt-4 border-t border-[var(--border)]">
+            <div>
+              <div class="text-xs text-[var(--muted-foreground)]">New Payers / mo</div>
+              <div id="sim-payers" class="text-lg font-extrabold tabular-nums">400</div>
+            </div>
+            <div>
+              <div class="text-xs text-[var(--muted-foreground)]">Gross Bookings / mo</div>
+              <div id="sim-gross" class="text-lg font-extrabold tabular-nums text-[var(--success)]">$13,600</div>
+            </div>
+            <div>
+              <div class="text-xs text-[var(--muted-foreground)]">Net After 15% Play Fee</div>
+              <div id="sim-net" class="text-lg font-extrabold tabular-nums">$11,560</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Funnel Architecture -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5">
+          <h2 class="text-base font-bold mb-3">What is built in the Flutter Android app</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-bold mb-1">Day-0 Conversion Funnel</div>
+              <div class="text-[var(--muted-foreground)]">7-step quiz → Mifflin-St Jeor blueprint → animated reveal → transparent 7-day trial timeline → Day-0 50% Y1 winback offer.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-bold mb-1">Anti-Churn Daily Habit Loop</div>
+              <div class="text-[var(--muted-foreground)]">Calorie ring, P/C/F macro bars, water tracker, logging streak, EMA weight trend smoothing, and adaptive weekly check-ins.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-bold mb-1">Play Billing Library 9.1.0</div>
+              <div class="text-[var(--muted-foreground)]">Targets Android 16 (API 36), Annual/Monthly/Lifetime SKUs, Restore Purchases, Manage Subscription link, and Sandbox QA switcher.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-bold mb-1">Zero-Key Smart Logger</div>
+              <div class="text-[var(--muted-foreground)]">Offline NLP parser + USDA-grounded food DB + pluggable Vision AI proxy endpoint (no API keys exposed in the APK).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      screen: 'onboarding',
+      goal: 'loseFat',
+      diet: 'highProtein',
+      weightKg: 82,
+      targetKg: 74,
+      planSelected: 'annual',
+      isPro: false,
+      showWinback: false,
+      waterMl: 1000,
+      freeScans: 3,
+      meals: [
+        { title: 'Eggs & Avocado Toast', source: 'AI Scan', kcal: 529, p: 28, c: 38, f: 29 },
+        { title: 'Grilled Chicken & Rice', source: 'Smart Text', kcal: 467, p: 54, c: 47, f: 6 }
+      ]
+    };
+
+    const FOODS = [
+      { keys: ['egg', 'eggs'], name: 'Egg', kcal: 72, p: 6.3, c: 0.4, f: 4.8 },
+      { keys: ['avocado toast', 'avo toast'], name: 'Avocado Toast', kcal: 235, p: 5.8, c: 24, f: 13.5 },
+      { keys: ['latte'], name: 'Latte', kcal: 150, p: 10, c: 14, f: 6 },
+      { keys: ['chicken'], name: 'Chicken Breast', kcal: 248, p: 46.5, c: 0, f: 5.4 },
+      { keys: ['salmon'], name: 'Salmon Fillet', kcal: 312, p: 33.2, c: 0, f: 18.6 },
+      { keys: ['rice'], name: 'White Rice', kcal: 205, p: 4.3, c: 44.5, f: 0.4 },
+      { keys: ['quinoa'], name: 'Quinoa', kcal: 222, p: 8.1, c: 39.4, f: 3.6 },
+      { keys: ['banana'], name: 'Banana', kcal: 105, p: 1.3, c: 27, f: 0.4 },
+      { keys: ['greek yogurt', 'yogurt'], name: 'Greek Yogurt', kcal: 134, p: 23, c: 8.2, f: 0.9 },
+      { keys: ['protein shake', 'whey', 'shake'], name: 'Protein Shake', kcal: 120, p: 24, c: 3, f: 1.5 },
+      { keys: ['berries'], name: 'Mixed Berries', kcal: 70, p: 1.1, c: 17, f: 0.5 },
+      { keys: ['avocado'], name: 'Avocado', kcal: 120, p: 1.5, c: 6.4, f: 11 },
+      { keys: ['toast'], name: 'Whole Wheat Toast', kcal: 82, p: 4, c: 14, f: 1.1 }
+    ];
+
+    function calcPlan() {
+      const bmr = 10 * state.weightKg + 6.25 * 175 - 5 * 30 + 5;
+      const tdee = bmr * 1.55;
+      const adj = state.goal === 'loseFat' ? -600 : state.goal === 'buildMuscle' ? 280 : 0;
+      const kcal = Math.max(1450, Math.round(tdee + adj));
+      const pPct = state.diet === 'highProtein' ? 0.38 : state.diet === 'lowCarb' ? 0.35 : 0.30;
+      const fPct = state.diet === 'lowCarb' ? 0.45 : 0.28;
+      const p = Math.round((kcal * pPct) / 4);
+      const f = Math.round((kcal * fPct) / 9);
+      const c = Math.round((kcal - p * 4 - f * 9) / 4);
+      return { kcal, p, c, f, water: Math.round((state.weightKg * 33) / 100) * 100 };
+    }
+
+    function switchScreen(s) {
+      state.screen = s;
+      state.showWinback = false;
+      render();
+    }
+
+    function parseQuickMeal() {
+      const input = document.getElementById('meal-input');
+      if (!input || !input.value.trim()) return;
+      const segs = input.value.toLowerCase().split(/,|\band\b|\bwith\b|\+/);
+      let kcal = 0, p = 0, c = 0, f = 0, count = 0;
+      segs.forEach(seg => {
+        const m = seg.match(/(\d+(?:\.\d+)?)/);
+        const qty = m ? Math.min(8, parseFloat(m[1])) : 1;
+        let best = null, bestLen = 0;
+        FOODS.forEach(food => {
+          food.keys.forEach(k => {
+            if (seg.includes(k) && k.length > bestLen) { best = food; bestLen = k.length; }
+          });
+        });
+        if (best) {
+          kcal += best.kcal * qty; p += best.p * qty; c += best.c * qty; f += best.f * qty; count++;
+        }
+      });
+      if (!count) { kcal = 320; p = 18; c = 34; f = 12; }
+      const raw = input.value.trim();
+      state.meals.push({
+        title: raw.charAt(0).toUpperCase() + raw.slice(1, 30),
+        source: 'Smart Text',
+        kcal: Math.round(kcal), p: Math.round(p), c: Math.round(c), f: Math.round(f)
+      });
+      input.value = '';
+      render();
+    }
+
+    function triggerScan() {
+      if (!state.isPro && state.freeScans <= 0) {
+        switchScreen('paywall');
+        return;
+      }
+      if (!state.isPro) state.freeScans--;
+      state.meals.push({
+        title: 'Salmon & Quinoa Bowl',
+        source: 'AI Scan',
+        kcal: 534, p: 41, c: 38, f: 27
+      });
+      render();
+    }
+
+    function render() {
+      const pill = document.getElementById('pro-pill');
+      pill.textContent = state.isPro ? 'PLATEIQ PRO' : 'FREE PLAN';
+      pill.className = state.isPro
+        ? 'px-2 py-0.5 rounded-full bg-[#0E1B16] text-[#6EE7B7] text-[10px] font-bold'
+        : 'px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#047857] text-[10px] font-bold';
+
+      ['onboarding','paywall','today','progress'].forEach(id => {
+        const b = document.getElementById('nav-' + id);
+        if (state.screen === id) {
+          b.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#059669] text-white border border-[#059669]';
+        } else {
+          b.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)]';
+        }
+      });
+
+      const plan = calcPlan();
+      const body = document.getElementById('phone-body');
+
+      if (state.screen === 'onboarding') {
+        body.innerHTML = `
+          <div>
+            <div class="w-full h-1.5 rounded-full bg-[#E2E8E4] overflow-hidden mb-5">
+              <div class="w-5/6 h-full bg-[#059669] rounded-full"></div>
+            </div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#047857] text-[10px] font-extrabold tracking-wide">STEP 6 OF 7 · BLUEPRINT</span>
+            <h2 class="text-2xl font-black tracking-tight mt-2 leading-tight">What is your primary goal?</h2>
+            <p class="text-xs text-[#4B5E55] mt-1 mb-4">We calibrate daily calories, protein floor, and pacing live.</p>
+
+            <div class="space-y-2">
+              ${[['loseFat','Lose Fat','Sustainable deficit preserving muscle'],['maintain','Maintain & Tone','Steady energy & effortless habits'],['buildMuscle','Build Lean Muscle','Controlled surplus with high protein']].map(([id,t,s]) => `
+                <button onclick="state.goal='${id}';render()" class="w-full text-left p-3 rounded-2xl border ${state.goal===id ? 'bg-[#ECFDF5] border-[#059669] border-2' : 'bg-white border-[#E2E8E4]'}">
+                  <div class="text-sm font-extrabold">${t}</div>
+                  <div class="text-xs text-[#4B5E55]">${s}</div>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="mt-4 p-4 rounded-2xl bg-[#0E1B16] text-white">
+              <div class="text-[10px] font-extrabold tracking-wider text-[#6EE7B7]">LIVE MIFFLIN-ST JEOR TARGET</div>
+              <div class="flex items-baseline gap-1.5 mt-1">
+                <span class="text-3xl font-black tabular-nums">${plan.kcal}</span>
+                <span class="text-xs text-[#A7F3D0] font-semibold">kcal / day</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 mt-3 text-xs">
+                <div><span class="text-[#9FB5AA]">Protein</span><div class="font-bold tabular-nums">${plan.p}g</div></div>
+                <div><span class="text-[#9FB5AA]">Carbs</span><div class="font-bold tabular-nums">${plan.c}g</div></div>
+                <div><span class="text-[#9FB5AA]">Fat</span><div class="font-bold tabular-nums">${plan.f}g</div></div>
+              </div>
+            </div>
+          </div>
+          <button onclick="switchScreen('paywall')" class="mt-5 w-full py-3.5 rounded-2xl bg-[#059669] text-white font-extrabold text-sm">Unlock My Custom Plan →</button>
+        `;
+      } else if (state.screen === 'paywall') {
+        if (state.showWinback) {
+          body.innerHTML = `
+            <div class="my-auto text-center p-4 rounded-3xl bg-white border border-[#E2E8E4]">
+              <div class="inline-block px-3 py-1 rounded-full bg-[#ECFDF5] text-[#047857] text-[10px] font-extrabold mb-3">WELCOME OFFER · 50% OFF Y1</div>
+              <h2 class="text-2xl font-black tracking-tight">Start strong for $0.38/wk</h2>
+              <p class="text-xs text-[#4B5E55] mt-2 leading-relaxed">Full year of PlateIQ Pro — unlimited AI meal scans, smart text parser, and adaptive check-ins — for <b>$19.99 first year</b> (then $39.99/yr).</p>
+              <button onclick="state.isPro=true;switchScreen('today')" class="mt-5 w-full py-3.5 rounded-2xl bg-[#059669] text-white font-extrabold text-sm">Claim $19.99 First-Year Offer</button>
+              <button onclick="switchScreen('today')" class="mt-2 w-full py-2 text-xs text-[#7B8E85] font-semibold">No thanks, continue free</button>
+            </div>
+          `;
+          return;
+        }
+        body.innerHTML = `
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs font-semibold text-[#4B5E55]">Restore</span>
+              <button onclick="state.showWinback=true;render()" class="text-lg text-[#7B8E85] font-bold px-2">×</button>
+            </div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#047857] text-[10px] font-extrabold">YOUR ${plan.kcal} KCAL PLAN IS READY</span>
+            <h2 class="text-2xl font-black tracking-tight mt-2 leading-tight">Make hitting your goal feel effortless.</h2>
+
+            <div class="mt-3 p-3.5 rounded-2xl bg-white border border-[#E2E8E4] space-y-2 text-xs">
+              <div class="font-extrabold">How your 7-day free trial works</div>
+              <div class="flex gap-2"><span class="font-extrabold text-[#047857] w-11">Today</span><span class="text-[#4B5E55]">Full Pro unlocked · $0.00 due</span></div>
+              <div class="flex gap-2"><span class="font-extrabold w-11">Day 5</span><span class="text-[#4B5E55]">Friendly reminder before trial ends</span></div>
+              <div class="flex gap-2"><span class="font-extrabold w-11">Day 7</span><span class="text-[#4B5E55]">Renews at $39.99/yr · cancel anytime</span></div>
+            </div>
+
+            <div class="space-y-2 mt-3">
+              ${[
+                ['annual','Annual Pro','BEST VALUE · Save 67%','$39.99','$0.77/wk'],
+                ['monthly','Monthly Pro','Flexible billing','$9.99','$2.31/wk'],
+                ['lifetime','Lifetime Founding','One-time hybrid option','$89.99','Pay once']
+              ].map(([id,t,s,p,w]) => `
+                <button onclick="state.planSelected='${id}';render()" class="w-full flex items-center justify-between p-3 rounded-2xl border ${state.planSelected===id ? 'bg-[#ECFDF5] border-[#059669] border-2' : 'bg-white border-[#E2E8E4]'} text-left">
+                  <div>
+                    <div class="text-xs font-extrabold">${t}</div>
+                    <div class="text-[11px] text-[#4B5E55]">${s}</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-sm font-black tabular-nums">${p}</div>
+                    <div class="text-[10px] text-[#7B8E85]">${w}</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="mt-4">
+            <button onclick="state.isPro=true;switchScreen('today')" class="w-full py-3.5 rounded-2xl bg-[#059669] text-white font-extrabold text-sm">
+              ${state.planSelected==='annual' ? 'Start 7-Day Free Trial' : state.planSelected==='lifetime' ? 'Unlock Lifetime ($89.99)' : 'Continue ($9.99/mo)'}
+            </button>
+            <p class="text-[10px] text-center text-[#7B8E85] mt-2">Auto-renews via Google Play unless canceled 24h before renewal.</p>
+          </div>
+        `;
+      } else if (state.screen === 'today') {
+        const eaten = state.meals.reduce((s,m)=>s+m.kcal,0);
+        const prot = state.meals.reduce((s,m)=>s+m.p,0);
+        const carb = state.meals.reduce((s,m)=>s+m.c,0);
+        const fat = state.meals.reduce((s,m)=>s+m.f,0);
+        const left = Math.max(0, plan.kcal - eaten);
+        const pct = Math.min(1, eaten / plan.kcal);
+        const dash = 2 * Math.PI * 46;
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex justify-between items-center">
+              <div>
+                <div class="text-[11px] text-[#7B8E85] font-semibold">Good morning</div>
+                <div class="text-xl font-black tracking-tight">PlateIQ Today</div>
+              </div>
+              <div class="px-2.5 py-1 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-[#92400E] text-xs font-extrabold">🔥 6d</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border border-[#E2E8E4]">
+              <div class="flex items-center gap-4">
+                <div class="relative w-24 h-24 shrink-0">
+                  <svg viewBox="0 0 110 110" class="w-full h-full -rotate-90">
+                    <circle cx="55" cy="55" r="46" stroke="#F0F4F1" stroke-width="10" fill="none"/>
+                    <circle cx="55" cy="55" r="46" stroke="#10B981" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${dash}" stroke-dashoffset="${dash * (1-pct)}"/>
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span class="text-xl font-black tabular-nums">${left}</span>
+                    <span class="text-[10px] text-[#7B8E85] font-bold">left</span>
+                  </div>
+                </div>
+                <div class="flex-1 space-y-1.5 text-xs">
+                  <div class="flex justify-between"><span class="text-[#7B8E85]">Goal</span><span class="font-extrabold tabular-nums">${plan.kcal}</span></div>
+                  <div class="flex justify-between"><span class="text-[#7B8E85]">Eaten</span><span class="font-extrabold text-[#047857] tabular-nums">${eaten}</span></div>
+                  <div class="flex justify-between"><span class="text-[#7B8E85]">Water</span><span class="font-extrabold text-[#0284C7] tabular-nums">${(state.waterMl/1000).toFixed(2)}L</span></div>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5 mt-4 pt-3 border-t border-[#E2E8E4] text-[11px]">
+                <div>
+                  <div class="flex justify-between font-bold"><span>P</span><span>${prot}/${plan.p}g</span></div>
+                  <div class="h-1.5 rounded-full bg-[#EEF2FF] mt-1"><div class="h-full rounded-full bg-[#4F46E5]" style="width:${Math.min(100,(prot/plan.p)*100)}%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold"><span>C</span><span>${carb}/${plan.c}g</span></div>
+                  <div class="h-1.5 rounded-full bg-[#FFFBEB] mt-1"><div class="h-full rounded-full bg-[#D97706]" style="width:${Math.min(100,(carb/plan.c)*100)}%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold"><span>F</span><span>${fat}/${plan.f}g</span></div>
+                  <div class="h-1.5 rounded-full bg-[#FFF1F2] mt-1"><div class="h-full rounded-full bg-[#E11D48]" style="width:${Math.min(100,(fat/plan.f)*100)}%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex gap-2">
+              <button onclick="triggerScan()" class="flex-1 py-2.5 px-3 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857] text-xs font-extrabold">
+                📷 AI Scan (${state.isPro ? '∞' : state.freeScans + ' left'})
+              </button>
+              <button onclick="state.waterMl+=250;render()" class="py-2.5 px-3 rounded-xl bg-[#F0F9FF] border border-[#BAE6FD] text-[#0284C7] text-xs font-extrabold">+250ml</button>
+            </div>
+
+            <div class="flex gap-1.5">
+              <input id="meal-input" type="text" placeholder="Type: 2 eggs, toast, latte" class="flex-1 px-3 py-2 rounded-xl bg-white border border-[#E2E8E4] text-xs" onkeydown="if(event.key==='Enter')parseQuickMeal()" />
+              <button onclick="parseQuickMeal()" class="px-3 py-2 rounded-xl bg-[#059669] text-white text-xs font-extrabold">Log</button>
+            </div>
+
+            <div class="space-y-2">
+              ${state.meals.map(m => `
+                <div class="p-3 rounded-xl bg-white border border-[#E2E8E4] flex justify-between items-center text-xs">
+                  <div>
+                    <div class="font-extrabold">${m.title}</div>
+                    <div class="text-[11px] text-[#7B8E85]">${m.source} · P${m.p} C${m.c} F${m.f}</div>
+                  </div>
+                  <div class="font-black tabular-nums">${m.kcal} kcal</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="pt-3 mt-3 border-t border-[#E2E8E4] flex justify-around text-xs font-bold text-[#7B8E85]">
+            <button class="text-[#047857]">Today</button>
+            <button onclick="switchScreen('progress')">Progress</button>
+            <button onclick="switchScreen('paywall')">Pro</button>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div>
+              <div class="text-[11px] text-[#7B8E85] font-semibold">Analytics</div>
+              <div class="text-xl font-black tracking-tight">Weight &amp; Trends</div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-white border border-[#E2E8E4]"><div class="text-[#7B8E85] text-[10px]">Current</div><div class="font-black tabular-nums">180.8 lb</div></div>
+              <div class="p-2.5 rounded-xl bg-white border border-[#E2E8E4]"><div class="text-[#7B8E85] text-[10px]">Change</div><div class="font-black text-[#047857] tabular-nums">-4.6 lb</div></div>
+              <div class="p-2.5 rounded-xl bg-white border border-[#E2E8E4]"><div class="text-[#7B8E85] text-[10px]">Target</div><div class="font-black tabular-nums">163.1 lb</div></div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-[#E2E8E4]">
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-xs font-extrabold">Smoothed Trendline</span>
+                <span class="text-[10px] text-[#7B8E85]">EMA · 7-day</span>
+              </div>
+              <svg viewBox="0 0 280 120" class="w-full h-28">
+                <line x1="0" y1="20" x2="280" y2="20" stroke="#E2E8E4" stroke-width="1"/>
+                <line x1="0" y1="60" x2="280" y2="60" stroke="#E2E8E4" stroke-width="1"/>
+                <line x1="0" y1="100" x2="280" y2="100" stroke="#E2E8E4" stroke-width="1"/>
+                <path d="M10,22 Q70,40 120,48 T210,76 T270,92" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="10" cy="22" r="3" fill="#7B8E85"/>
+                <circle cx="65" cy="45" r="3" fill="#7B8E85"/>
+                <circle cx="120" cy="43" r="3" fill="#7B8E85"/>
+                <circle cx="175" cy="70" r="3" fill="#7B8E85"/>
+                <circle cx="225" cy="84" r="3" fill="#7B8E85"/>
+                <circle cx="270" cy="92" r="5" fill="#059669"/>
+              </svg>
+            </div>
+            <div class="p-4 rounded-2xl ${state.isPro ? 'bg-[#ECFDF5] border border-[#A7F3D0] text-[#111C17]' : 'bg-[#0E1B16] text-white'}">
+              <div class="text-xs font-extrabold">Adaptive Weekly Check-In</div>
+              <p class="text-[11px] mt-1 ${state.isPro ? 'text-[#4B5E55]' : 'text-[#CBDAD3]'}">
+                ${state.isPro ? 'Right on pace! Keep targeting ' + plan.kcal + ' kcal and ' + plan.p + 'g protein daily.' : 'Pro members receive automatic weekly calorie adjustments tuned to their smoothed weight trend.'}
+              </p>
+              ${state.isPro ? '' : '<button onclick="switchScreen(\'paywall\')" class="mt-3 w-full py-2.5 rounded-xl bg-[#10B981] text-white text-xs font-extrabold">Unlock Pro Check-Ins</button>'}
+            </div>
+          </div>
+          <div class="pt-3 mt-3 border-t border-[#E2E8E4] flex justify-around text-xs font-bold text-[#7B8E85]">
+            <button onclick="switchScreen('today')">Today</button>
+            <button class="text-[#047857]">Progress</button>
+            <button onclick="switchScreen('paywall')">Pro</button>
+          </div>
+        `;
+      }
+    }
+
+    function updateSim() {
+      const installs = +document.getElementById('sim-installs').value;
+      const conv = +document.getElementById('sim-conv').value;
+      const price = +document.getElementById('sim-price').value;
+      const payers = Math.round(installs * (conv / 100));
+      const gross = payers * price;
+      const net = Math.round(gross * 0.85);
+      document.getElementById('sim-installs-lbl').textContent = installs.toLocaleString();
+      document.getElementById('sim-conv-lbl').textContent = conv.toFixed(1) + '%';
+      document.getElementById('sim-price-lbl').textContent = '$' + price;
+      document.getElementById('sim-payers').textContent = payers.toLocaleString();
+      document.getElementById('sim-gross').textContent = '$' + gross.toLocaleString();
+      document.getElementById('sim-net').textContent = '$' + net.toLocaleString();
+    }
+
+    render();
+    updateSim();
+  </script>
+</body>
+</html>
